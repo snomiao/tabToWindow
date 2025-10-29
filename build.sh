@@ -1,6 +1,6 @@
 #!/bin/bash
 
-BUILD_DIR="../build"
+BUILD_DIR="./build"
 JS_DIR="js"
 
 mkdir -p $JS_DIR &&
