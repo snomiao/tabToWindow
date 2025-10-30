@@ -9,4 +9,5 @@ mkdir -p $JS_DIR &&
     mkdir -p $BUILD_DIR &&
     rm -rf "${BUILD_DIR:?}/"* &&
     cp -R css $JS_DIR lib icons LICENSE manifest.json options.html $BUILD_DIR
+
 echo "done"

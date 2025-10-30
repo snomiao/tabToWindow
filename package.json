@@ -1,7 +1,7 @@
 {
   "name": "tabtowindow",
-  "version": "3.3.3",
-  "description": "Chrome Extension to move tabs out of windows with a keyboard shortcut",
+  "version": "3.3.4",
+  "description": "Chrome Extension with Alt+Shift shortcuts to move tabs to windows/popups. Fork of acarabott/tabToWindow.",
   "main": "index.html",
   "type": "module",
   "directories": {
@@ -17,14 +17,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/acarabott/tabToWindow.git"
+    "url": "git+https://github.com/snomiao/tabToWindow.git"
   },
-  "author": "Arthur Carabott",
+  "author": "Arthur Carabott, forked by snomiao",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/acarabott/tabToWindow/issues"
+    "url": "https://github.com/snomiao/tabToWindow/issues"
   },
-  "homepage": "https://github.com/acarabott/tabToWindow#readme",
+  "homepage": "https://github.com/snomiao/tabToWindow#readme",
   "devDependencies": {
     "@eslint/js": "^9.8.0",
     "@types/chrome": "^0.0.269",

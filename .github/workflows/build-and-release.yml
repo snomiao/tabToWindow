@@ -1,0 +1,105 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run build and ship
+      run: ./ship.sh
+
+    - name: Get commit hash
+      id: commit
+      run: echo "hash=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: tabToWindow-${{ steps.commit.outputs.hash }}
+        path: ../tabToWindow-${{ steps.commit.outputs.hash }}.zip
+        retention-days: 90
+
+    - name: Upload Chrome store package
+      uses: actions/upload-artifact@v4
+      with:
+        name: chrome-store-package
+        path: tabToWindow-alt-shift-chrome-store.zip
+        retention-days: 90
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run build and ship
+      run: ./ship.sh
+
+    - name: Get commit hash and version
+      id: vars
+      run: |
+        echo "hash=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+        echo "version=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+    - name: Create Release
+      uses: softprops/action-gh-release@v1
+      with:
+        files: |
+          ../tabToWindow-${{ steps.vars.outputs.hash }}.zip
+          tabToWindow-alt-shift-chrome-store.zip
+        body: |
+          ## Tab to Window Alt+Shift Fork ${{ steps.vars.outputs.version }}
+
+          Fork of [acarabott/tabToWindow](https://github.com/acarabott/tabToWindow) with Alt+Shift keyboard shortcuts.
+
+          ### Keyboard Shortcuts
+          - **Alt+Shift+X**: Move tab to new window
+          - **Alt+Shift+C**: Move tab to popup window
+          - **Alt+Shift+Z**: Move tab to next window
+          - **Alt+Shift+D**: Move tab to next display
+
+          ### Files
+          - `tabToWindow-${{ steps.vars.outputs.hash }}.zip`: Full extension package
+          - `tabToWindow-alt-shift-chrome-store.zip`: Chrome Web Store ready package
+
+          ### Installation
+          1. Download `tabToWindow-alt-shift-chrome-store.zip`
+          2. Extract and load as unpacked extension in Chrome Developer Mode
+          3. Or submit to Chrome Web Store for wider distribution
+
+          🤖 Generated with GitHub Actions
+        draft: false
+        prerelease: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

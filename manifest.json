@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Tab to Window/Popup - Keyboard Shortcut",
-  "short_name": "Tab to Window",
-  "version": "3.3.3",
-  "author": "Arthur Carabott",
+  "name": "Tab to Window/Popup - Keyboard Shortcut (Alt+Shift Fork)",
+  "short_name": "Tab to Window Alt+Shift",
+  "version": "3.3.4",
+  "author": "Arthur Carabott, forked by snomiao",
 
-  "description": "Add a keyboard shortcut to move the current tab to a new window or popup.",
+  "description": "Fork of acarabott/tabToWindow with Alt+Shift keyboard shortcuts. Move current tab to new window or popup.",
   "minimum_chrome_version": "88",
 
   "icons": {
